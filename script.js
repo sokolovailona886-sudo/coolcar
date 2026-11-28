@@ -1,4 +1,4 @@
-// 1. Корзина (localStorage) 
+// ===== 1. Корзина (localStorage) =====
 let cart = JSON.parse(localStorage.getItem('coolcar_cart')) || [];
 
 function saveCart() {
@@ -85,7 +85,7 @@ function initAddToCart() {
     });
 }
 
-// 2. Оформление заказа (имитация) 
+// ===== 2. Оформление заказа (имитация) =====
 function initCheckout() {
     const checkoutBtn = document.querySelector('.btn-order');
     if (!checkoutBtn) return;
@@ -106,7 +106,7 @@ function initCheckout() {
     });
 }
 
-// 3. Мобильное меню 
+// ===== 3. Мобильное меню =====
 function initMobileMenu() {
     const menuBtn = document.querySelector('.menu-btn');
     const nav = document.querySelector('.main-nav');
@@ -118,7 +118,7 @@ function initMobileMenu() {
     });
 }
 
-// 4. Фильтры каталога 
+// ===== 4. Фильтры каталога =====
 function initCatalogFilter() {
     const filterBrand = document.getElementById('filter-brand');
     const filterModel = document.getElementById('filter-model');
@@ -190,7 +190,7 @@ function loadFilters() {
     if (document.getElementById('search-input')) document.getElementById('search-input').value = filters.search;
 }
 
-// 5. Загрузка каталога с сервера Render 
+// ===== 5. Загрузка каталога с сервера Render =====
 async function loadCatalogFromJSON() {
     const container = document.getElementById('catalog-cards');
     if (!container) return;
@@ -235,7 +235,7 @@ async function loadCatalogFromJSON() {
     }
 }
 
-// 6. Форма обратной связи 
+// ===== 6. Форма обратной связи =====
 function initFeedbackForm() {
     const form = document.getElementById('feedback-form');
     if (!form) return;
@@ -294,7 +294,7 @@ function initLiveValidation() {
     });
 }
 
-//  7. API курсов валют 
+// ===== 7. API курсов валют =====
 async function loadCurrencyRates() {
     const container = document.getElementById('currency-rates');
     if (!container) return;
@@ -352,7 +352,76 @@ async function convertProductPrice() {
     }
 }
 
-// 8. Запуск 
+// ===== 8. Регистрация и Вход (ПР №3) =====
+function initAuth() {
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = registerForm.email.value;
+            const password = registerForm.password.value;
+            const msg = document.getElementById('register-message');
+
+            try {
+                const response = await fetch('https://coolcar.onrender.com/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    msg.textContent = '✓ Успешно! Теперь войдите.';
+                    msg.style.color = '#b3ffb3';
+                    registerForm.reset();
+                } else {
+                    msg.textContent = data.detail || 'Ошибка регистрации';
+                    msg.style.color = '#ffb3b3';
+                }
+            } catch (error) {
+                msg.textContent = 'Ошибка сервера';
+                msg.style.color = '#ffb3b3';
+            }
+        });
+    }
+
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = loginForm.email.value;
+            const password = loginForm.password.value;
+            const msg = document.getElementById('login-message');
+
+            try {
+                const response = await fetch('https://coolcar.onrender.com/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    msg.textContent = '✓ Вход выполнен!';
+                    msg.style.color = '#b3ffb3';
+                    localStorage.setItem('user_id', data.user_id);
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } else {
+                    msg.textContent = 'Неверный email или пароль';
+                    msg.style.color = '#ffb3b3';
+                }
+            } catch (error) {
+                msg.textContent = 'Ошибка сервера';
+                msg.style.color = '#ffb3b3';
+            }
+        });
+    }
+}
+
+// ===== 9. Запуск =====
 document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('catalog-cards')) {
         loadCatalogFromJSON();
@@ -368,4 +437,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initLiveValidation();
     loadCurrencyRates();
     convertProductPrice();
+    initAuth(); // <--- ВАЖНО: Добавлен вызов для страницы входа/регистрации
 });
