@@ -50,7 +50,6 @@ coolcar/
 База данных SQLite (`coolcar.db`) состоит из 3 связанных таблиц:
 
 | Таблица | Поле | Тип | Описание |
-| : | : | : | : |
 | **users** | id | INTEGER | Первичный ключ (ID пользователя) |
 | | email | VARCHAR | Email (уникальный) |
 | | hashed_password | VARCHAR | Хеш пароля (bcrypt) |
@@ -66,7 +65,7 @@ coolcar/
 | | product_id | INTEGER | Внешний ключ (связь с products) |
 
 Все SQL-запросы параметризованы через ORM SQLAlchemy. Пароли хешируются с помощью библиотеки `passlib` (алгоритм `bcrypt`).
-Вариант №13. Группа А — Каталог и подбор. Подбор по марке и модели автомобиля.
+Вариант №13. Группа А - Каталог и подбор. Подбор по марке и модели автомобиля.
 
 ## Ссылки
 - **Работающий сайт:** [https://sokolovailona886-sudo.github.io/coolcar/](https://sokolovailona886-sudo.github.io/coolcar/)
